@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hola Mundo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #080b1c, #171044, #30145c);
+            overflow: hidden;
+            color: white;
+        }
+
+        .background {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #8b5cf6;
+            filter: blur(150px);
+            opacity: 0.5;
+            border-radius: 50%;
+            animation: move 6s infinite alternate;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(-150px, -100px);
+            }
+            to {
+                transform: translate(150px, 100px);
+            }
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            padding: 60px 80px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: appear 1.2s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 55px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #c4c4d4;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #8b5cf6;
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            color: #c084fc;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+        <h1>¡Hola, Mundo! ✨</h1>
+
+        <p>El comienzo de algo extraordinario.</p>
+
+        <button onclick="saludar()">
+            Haz clic aquí
+        </button>
+
+        <div id="mensaje"></div>
+    </div>
+
+    <script>
+        function saludar() {
+            document.getElementById("mensaje").innerHTML =
+                "¡Bienvenido al mundo de la programación! 🚀";
+        }
+    </script>
+
+</body>
+</html>
